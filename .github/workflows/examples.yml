@@ -1,0 +1,37 @@
+name: example files
+
+# Rebuilds examples/*.docx and docs/redline-example.png from the code and
+# commits them, so the committed examples always match what the engine does.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "redline/**"
+      - "examples/make_sample_contract.py"
+      - "examples/findings.json"
+      - "scripts/render_example.py"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install LibreOffice, poppler and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-writer poppler-utils fonts-noto-core fonts-crosextra-carlito
+      - run: pip install -r requirements.txt pillow
+      - run: python scripts/render_example.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add examples/sample_contract.docx examples/sample_contract_reviewed.docx docs/redline-example.png
+          git diff --cached --quiet || (git commit -m "Regenerate example files" && git push)
