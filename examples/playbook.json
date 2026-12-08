@@ -1,0 +1,295 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "topic": "liability",
+      "type": "limit",
+      "statement": "Liability cap: at least 100%",
+      "statement_ar": "حد المسؤولية: بحد أدنى 100%",
+      "replacements": {
+        "en": "one hundred percent (100%)"
+      },
+      "precedents": [
+        {
+          "contract": "Software Supply Agreement – Cedar Logistics Systems",
+          "date": "2024-03-12",
+          "clause": "Clause 3 – Liability",
+          "topic": "liability",
+          "deleted": "ten percent (10%)",
+          "inserted": "one hundred percent (100%)",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Maintenance Agreement – Blue Harbor Technologies",
+          "date": "2024-07-02",
+          "clause": "Clause 3 – Liability",
+          "topic": "liability",
+          "deleted": "twenty-five percent (25%)",
+          "inserted": "one hundred percent (100%)",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Hosting Services Agreement – Atlas Cloud Partners",
+          "date": "2024-11-19",
+          "clause": "Clause 3 – Liability",
+          "topic": "liability",
+          "deleted": "fifty percent (50%)",
+          "inserted": "one hundred percent (100%)",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Software Supply Agreement – Meridian Data Works",
+          "date": "2025-02-08",
+          "clause": "Clause 3 – Liability",
+          "topic": "liability",
+          "deleted": "ten percent (10%)",
+          "inserted": "one hundred percent (100%)",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Implementation Agreement – Sahara Code House",
+          "date": "2025-06-23",
+          "clause": "Clause 3 – Liability",
+          "topic": "liability",
+          "deleted": "twenty percent (20%)",
+          "inserted": "one hundred percent (100%)",
+          "author": "Nile Delta Legal"
+        }
+      ],
+      "kind": "percent",
+      "unit": "%",
+      "direction": "min",
+      "target": 100.0,
+      "replace_from": []
+    },
+    {
+      "id": "R2",
+      "topic": "payment",
+      "type": "limit",
+      "statement": "Payment period: at most 30 days",
+      "statement_ar": "مدة السداد: بحد أقصى 30 يوماً",
+      "replacements": {
+        "en": "thirty (30) days",
+        "ar": "ثلاثين يوماً"
+      },
+      "precedents": [
+        {
+          "contract": "Software Supply Agreement – Cedar Logistics Systems",
+          "date": "2024-03-12",
+          "clause": "Clause 2 – Payment",
+          "topic": "payment",
+          "deleted": "sixty (60) days",
+          "inserted": "thirty (30) days",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Software Supply Agreement – Cedar Logistics Systems",
+          "date": "2024-03-12",
+          "clause": "البند السابع – السداد",
+          "topic": "payment",
+          "deleted": "ستين يوماً",
+          "inserted": "ثلاثين يوماً",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Maintenance Agreement – Blue Harbor Technologies",
+          "date": "2024-07-02",
+          "clause": "Clause 2 – Payment",
+          "topic": "payment",
+          "deleted": "ninety (90) days",
+          "inserted": "thirty (30) days",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Hosting Services Agreement – Atlas Cloud Partners",
+          "date": "2024-11-19",
+          "clause": "Clause 2 – Payment",
+          "topic": "payment",
+          "deleted": "forty-five (45) days",
+          "inserted": "thirty (30) days",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Hosting Services Agreement – Atlas Cloud Partners",
+          "date": "2024-11-19",
+          "clause": "البند السابع – السداد",
+          "topic": "payment",
+          "deleted": "خمسة وأربعين يوماً",
+          "inserted": "ثلاثين يوماً",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Software Supply Agreement – Meridian Data Works",
+          "date": "2025-02-08",
+          "clause": "Clause 2 – Payment",
+          "topic": "payment",
+          "deleted": "ninety (90) days",
+          "inserted": "thirty (30) days",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Software Supply Agreement – Meridian Data Works",
+          "date": "2025-02-08",
+          "clause": "البند السابع – السداد",
+          "topic": "payment",
+          "deleted": "تسعين يوماً",
+          "inserted": "ثلاثين يوماً",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Support Services Agreement – Pyramid Grid Solutions",
+          "date": "2025-10-14",
+          "clause": "Clause 2 – Payment",
+          "topic": "payment",
+          "deleted": "sixty (60) days",
+          "inserted": "thirty (30) days",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Support Services Agreement – Pyramid Grid Solutions",
+          "date": "2025-10-14",
+          "clause": "البند السابع – السداد",
+          "topic": "payment",
+          "deleted": "ستين يوماً",
+          "inserted": "ثلاثين يوماً",
+          "author": "Nile Delta Legal"
+        }
+      ],
+      "kind": "duration",
+      "unit": "day",
+      "direction": "max",
+      "target": 30.0,
+      "replace_from": []
+    },
+    {
+      "id": "R3",
+      "topic": "governing_law",
+      "type": "wording",
+      "statement": "Governing law: write “laws of the Arab Republic of Egypt”",
+      "statement_ar": "القانون الواجب: «laws of the Arab Republic of Egypt»",
+      "replacements": {
+        "en": "laws of the Arab Republic of Egypt"
+      },
+      "precedents": [
+        {
+          "contract": "Software Supply Agreement – Cedar Logistics Systems",
+          "date": "2024-03-12",
+          "clause": "Clause 6 – Governing Law",
+          "topic": "governing_law",
+          "deleted": "laws of England and Wales",
+          "inserted": "laws of the Arab Republic of Egypt",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Maintenance Agreement – Blue Harbor Technologies",
+          "date": "2024-07-02",
+          "clause": "Clause 6 – Governing Law",
+          "topic": "governing_law",
+          "deleted": "laws of the State of New York",
+          "inserted": "laws of the Arab Republic of Egypt",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Hosting Services Agreement – Atlas Cloud Partners",
+          "date": "2024-11-19",
+          "clause": "Clause 6 – Governing Law",
+          "topic": "governing_law",
+          "deleted": "laws of England and Wales",
+          "inserted": "laws of the Arab Republic of Egypt",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Software Supply Agreement – Meridian Data Works",
+          "date": "2025-02-08",
+          "clause": "Clause 6 – Governing Law",
+          "topic": "governing_law",
+          "deleted": "laws of Singapore",
+          "inserted": "laws of the Arab Republic of Egypt",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Support Services Agreement – Pyramid Grid Solutions",
+          "date": "2025-10-14",
+          "clause": "Clause 6 – Governing Law",
+          "topic": "governing_law",
+          "deleted": "laws of the State of New York",
+          "inserted": "laws of the Arab Republic of Egypt",
+          "author": "Nile Delta Legal"
+        }
+      ],
+      "kind": null,
+      "unit": null,
+      "direction": null,
+      "target": null,
+      "replace_from": [
+        "laws of England and Wales",
+        "laws of Singapore",
+        "laws of the State of New York"
+      ]
+    },
+    {
+      "id": "R4",
+      "topic": "termination",
+      "type": "wording",
+      "statement": "Termination: write “Either party may terminate”",
+      "statement_ar": "الإنهاء: «Either party may terminate»",
+      "replacements": {
+        "en": "Either party may terminate"
+      },
+      "precedents": [
+        {
+          "contract": "Software Supply Agreement – Cedar Logistics Systems",
+          "date": "2024-03-12",
+          "clause": "Clause 4 – Termination",
+          "topic": "termination",
+          "deleted": "The Supplier may terminate",
+          "inserted": "Either party may terminate",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Maintenance Agreement – Blue Harbor Technologies",
+          "date": "2024-07-02",
+          "clause": "Clause 4 – Termination",
+          "topic": "termination",
+          "deleted": "The Supplier may terminate",
+          "inserted": "Either party may terminate",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Software Supply Agreement – Meridian Data Works",
+          "date": "2025-02-08",
+          "clause": "Clause 4 – Termination",
+          "topic": "termination",
+          "deleted": "The Supplier may terminate",
+          "inserted": "Either party may terminate",
+          "author": "Nile Delta Legal"
+        },
+        {
+          "contract": "Implementation Agreement – Sahara Code House",
+          "date": "2025-06-23",
+          "clause": "Clause 4 – Termination",
+          "topic": "termination",
+          "deleted": "The Supplier may terminate",
+          "inserted": "Either party may terminate",
+          "author": "Nile Delta Legal"
+        }
+      ],
+      "kind": null,
+      "unit": null,
+      "direction": null,
+      "target": null,
+      "replace_from": [
+        "The Supplier may terminate"
+      ]
+    }
+  ],
+  "not_learned": [
+    {
+      "topic": "notices",
+      "reason": "the team moved it both ways",
+      "moves": "30→60, 60→30, 30→60"
+    }
+  ],
+  "contracts_read": 6,
+  "changes_read": 26
+}
