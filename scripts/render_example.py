@@ -103,7 +103,7 @@ def playbook_example() -> None:
     reviewed.write_bytes(final)
     print(f"playbook: {len(book.rules)} rules from {book.contracts_read} contracts")
     if _can_render_word():
-        _word_page_png(reviewed, DOCS / "playbook-example.png", (0.10, 0.17, 0.93, 0.78), margin_notes=True)
+        _word_page_png(reviewed, DOCS / "playbook-example.png", (0.10, 0.08, 0.93, 0.80), margin_notes=True)
 
 
 if __name__ == "__main__":
