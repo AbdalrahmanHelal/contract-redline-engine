@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Bilingual check · bilingual_contract.docx</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root { --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --ok:#e3f4ea; --ok-ink:#17663a;
+        --bad:#fde4e1; --bad-ink:#b42318; --head:#f7f8fa; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 28px; font: 14px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+       color: var(--ink); background: #fff; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+.sub { color: var(--muted); margin-bottom: 18px; }
+.stats { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.stat { border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; }
+.stat b { font-size: 18px; display: block; }
+.stat.bad b { color: var(--bad-ink); }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { background: var(--head); text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase;
+     letter-spacing: .04em; color: var(--muted); }
+th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; }
+td.label { width: 120px; font-weight: 600; }
+td.status { width: 92px; }
+td.ar { direction: rtl; text-align: right; font-family: "Noto Naskh Arabic", "Segoe UI", Arial, sans-serif;
+        font-size: 15px; }
+mark { border-radius: 4px; padding: 0 3px; }
+mark.ok { background: var(--ok); color: var(--ok-ink); }
+mark.bad { background: var(--bad); color: var(--bad-ink); font-weight: 600; }
+.pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; }
+.pill.ok { background: var(--ok); color: var(--ok-ink); }
+.pill.bad { background: var(--bad); color: var(--bad-ink); }
+tr.note td { border-bottom: 1px solid var(--line); padding-top: 0; color: var(--bad-ink); font-size: 13px; }
+tr.has-note td { border-bottom: none; }
+.foot { color: var(--muted); font-size: 12px; margin-top: 14px; }
+</style></head>
+<body>
+<h1>Arabic / English consistency check</h1>
+<div class="sub">bilingual_contract.docx</div>
+<div class="stats">
+  <div class="stat"><b>9</b>clauses compared</div>
+  <div class="stat bad"><b>3</b>clauses disagree</div>
+  <div class="stat bad"><b>4</b>problems</div>
+  <div class="stat"><b>yes</b>contract text untouched</div>
+</div>
+<table>
+<thead><tr><th>Clause</th><th>English</th><th style="text-align:right">العربية</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td class='label'>1. Parties</td><td>This Agreement is made between Nile Delta Trading LLC (the “Client”) and Orion Software Services S.A.E. (the “Supplier”).</td><td class='ar' lang='ar'>أُبرم هذا العقد بين شركة دلتا النيل للتجارة (&quot;العميل&quot;) وشركة أوريون لخدمات البرمجيات (&quot;المورد&quot;).</td><td class='status'><span class="pill ok">consistent</span></td></tr>
+<tr class="has-note"><td class='label'>2. Fees</td><td>The Client shall pay the Supplier a fee of <mark class="ok">USD 150,000</mark> (<mark class="ok">one hundred fifty thousand US dollars</mark>).</td><td class='ar' lang='ar'>يلتزم العميل بأن يسدد للمورد أتعاباً قدرها <mark class="bad">150,000 دولار</mark> أمريكي (فقط <mark class="bad">مائة ألف دولار</mark> أمريكي لا غير).</td><td class='status'><span class="pill bad">mismatch</span></td></tr>
+<tr class='note'><td></td><td colspan='3'>The amount in digits and the amount in words disagree in the Arabic text: 150,000 USD vs 100,000 USD.<br>The amount differs between the two versions. English: 150,000 USD. Arabic: 100,000 USD, 150,000 USD.</td></tr>
+<tr class="has-note"><td class='label'>3. Payment</td><td>Each undisputed invoice shall be paid within <mark class="bad">thirty (30) days</mark> of receipt.</td><td class='ar' lang='ar'>تُسدد كل فاتورة غير متنازع عليها خلال <mark class="bad">تسعين يوماً</mark> من تاريخ استلامها.</td><td class='status'><span class="pill bad">mismatch</span></td></tr>
+<tr class='note'><td></td><td colspan='3'>The period differs between the two versions. English: 30 days. Arabic: 90 days.</td></tr>
+<tr><td class='label'>4. Late payment</td><td>Late amounts bear interest at <mark class="ok">five percent</mark> (<mark class="ok">5%</mark>) per annum.</td><td class='ar' lang='ar'>تستحق على المبالغ المتأخرة فائدة بواقع <mark class="ok">خمسة بالمائة</mark> (<mark class="ok">٥٪</mark>) سنوياً.</td><td class='status'><span class="pill ok">consistent</span></td></tr>
+<tr><td class='label'>5. Liability</td><td>The Supplier&#x27;s total liability shall not exceed <mark class="ok">one hundred percent</mark> (<mark class="ok">100%</mark>) of the fees paid in the <mark class="ok">twelve (12) months</mark> before the claim.</td><td class='ar' lang='ar'>لا تتجاوز المسؤولية الإجمالية للمورد <mark class="ok">مائة بالمائة</mark> (<mark class="ok">100%</mark>) من الأتعاب المسددة خلال مدة <mark class="ok">اثني عشر شهراً</mark> سابقة على المطالبة.</td><td class='status'><span class="pill ok">consistent</span></td></tr>
+<tr class="has-note"><td class='label'>6. Term</td><td>This Agreement has a term of <mark class="bad">two (2) years</mark> from the Effective Date.</td><td class='ar' lang='ar'>مدة هذا العقد <mark class="bad">ثلاث سنوات</mark> تبدأ من تاريخ السريان.</td><td class='status'><span class="pill bad">mismatch</span></td></tr>
+<tr class='note'><td></td><td colspan='3'>The period differs between the two versions. English: 2 years. Arabic: 3 years.</td></tr>
+<tr><td class='label'>7. Delivery</td><td>The Supplier shall deliver each release within <mark class="ok">ten (10) business days</mark> of approval.</td><td class='ar' lang='ar'>يلتزم المورد بتسليم كل إصدار خلال <mark class="ok">عشرة (١٠) أيام عمل</mark> من تاريخ الاعتماد.</td><td class='status'><span class="pill ok">consistent</span></td></tr>
+<tr><td class='label'>8. Termination</td><td>Either party may terminate this Agreement on <mark class="ok">sixty (60) days</mark>&#x27; written notice.</td><td class='ar' lang='ar'>يجوز لأي من الطرفين إنهاء هذا العقد بموجب إخطار كتابي مدته <mark class="ok">ستون يوماً</mark>.</td><td class='status'><span class="pill ok">consistent</span></td></tr>
+<tr><td class='label'>9. Governing law</td><td>This Agreement is governed by the laws of the Arab Republic of Egypt. The Arabic version prevails in case of conflict.</td><td class='ar' lang='ar'>يخضع هذا العقد لقوانين جمهورية مصر العربية، ويُعتد بالنص العربي عند التعارض.</td><td class='status'><span class="pill ok">consistent</span></td></tr>
+</tbody></table>
+<div class="foot">Every duration, percentage and amount was read from both versions, in digits or in words.
+Green: the other version says the same. Red: it does not.</div>
+</body></html>
