@@ -22,3 +22,7 @@ jobs:
         run: |
           python examples/make_sample_contract.py /tmp/contract.docx
           python -m redline /tmp/contract.docx --findings examples/findings.json -o /tmp/reviewed.docx
+      - name: Run the bilingual check (exit code 3 means it found the planted problems)
+        run: |
+          python examples/make_bilingual_contract.py /tmp/bilingual.docx
+          python -m redline.bilingual /tmp/bilingual.docx -o /tmp/checked.docx --html /tmp/report.html || test $? -eq 3

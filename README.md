@@ -7,14 +7,21 @@ reproducing the contract word for word. It straightens quotes, merges spaces, dr
 diacritic, or quotes a sentence that isn't there at all. Pasting its suggestions into a Word
 document by "find and replace" puts edits in the wrong place, or silently drops them.
 
-This repository is the part of my contract-review assistant that makes that safe. It takes a
-`.docx` and a list of proposed edits (from a model or from a JSON file), and produces native
-Word **tracked changes** that a lawyer can accept or reject one by one. Every edit is either
-written exactly where it belongs or refused with a reason. Nothing is guessed.
+This repository holds two pieces of my contract-review assistant, both built on that rule:
+
+1. **[Safe redlines](#1-safe-redlines).** Take a `.docx` and a list of proposed edits (from a
+   model or a JSON file) and write them as native Word **tracked changes** that a lawyer can
+   accept or reject one by one. Every edit is either written exactly where it belongs or refused
+   with a reason. Nothing is guessed.
+2. **[Arabic / English consistency check](#2-arabic--english-consistency-check).** In a
+   bilingual contract, find every clause where the two versions disagree on a period, a
+   percentage or an amount, including an amount whose digits and words disagree.
+
+## 1. Safe redlines
 
 ![Tracked changes written by the engine on the sample contract](docs/redline-example.png)
 
-## What happens to each proposed edit
+### What happens to each proposed edit
 
 ```mermaid
 flowchart LR
@@ -60,7 +67,7 @@ the file. Matches that cross a field, tab or drawing are left for a human.
 
 If any check fails, the CLI writes nothing.
 
-## Try it
+### Try it
 
 ```bash
 pip install -r requirements.txt
@@ -112,17 +119,64 @@ out, results = apply_redlines(src, [Finding("F1", "ninety (90) days", "thirty (3
 assert verify(src, out, results).ok
 ```
 
+## 2. Arabic / English consistency check
+
+Contracts in Egypt and the Gulf are often signed in both languages, and the two versions drift
+apart: the English says 30 days and the Arabic says ninety, the fee in digits is not the fee in
+words. One version usually prevails in a dispute, so a mismatch nobody noticed can decide it.
+
+![Side-by-side report: matching values in green, mismatches in red](docs/bilingual-check.png)
+
+For each clause that exists in both languages, the checker reads every **period, percentage
+and amount of money** from both sides and compares them. It reads them however they are written:
+
+| | English | Arabic |
+|---|---|---|
+| digits | `30 days`, `USD 150,000`, `5%` | `30 يوماً`, `١٠ أيام عمل`, `٥٪` |
+| words | `thirty days`, `one hundred percent` | `تسعين يوماً`, `مائة وخمسون ألف جنيه`, `خمسة في المائة` |
+| both | `thirty (30) days` | `150,000 دولار (فقط مائة ألف دولار لا غير)` |
+| duals and units | `business days`, `per cent` | `سنتين`, `شهرين`, `سنة واحدة`, `أيام عمل` |
+
+Then it adds a **Word comment** on each problem, in English on the English clause and in
+Arabic on the Arabic one, and confirms the contract text itself was not changed. Clauses are
+paired by the rows of a two-column table, or by matching clause headings (`Clause 3` and
+`البند الثالث`).
+
+```bash
+python examples/make_bilingual_contract.py
+python -m redline.bilingual examples/bilingual_contract.docx \
+    -o checked.docx --html report.html --report report.json
+```
+
+```
+9 clauses compared, 4 problems found
+
+ ✘ 2. Fees            amount    Arabic digits say 150,000 USD, words say 100,000 USD
+ ✘ 2. Fees            amount    English: 150,000 USD    Arabic: 100,000 USD, 150,000 USD
+ ✘ 3. Payment         period    English: 30 days        Arabic: 90 days
+ ✘ 6. Term            period    English: 2 years        Arabic: 3 years
+```
+
+The five clauses that agree are written differently on each side on purpose (words against
+digits, Arabic-Indic digits, `business days` against `أيام عمل`) and all pass. The outputs are
+committed: [`bilingual_contract_checked.docx`](examples/bilingual_contract_checked.docx) (open
+it in Word to see the comments) and [`bilingual_report.html`](examples/bilingual_report.html).
+Exit code is 3 when problems are found, so it can gate a pipeline.
+
+Comparing numbers is done in plain code ([`numbers.py`](redline/numbers.py)), never by a model.
+
 ## Tests
 
 ```bash
 pip install -r requirements-dev.txt
-pytest -q        # 35 tests
+pytest -q        # 69 tests
 ```
 
 They cover multi-run matches, normalised and fuzzy matching, Arabic tanween at a match edge,
 clause scoping, overlap conflicts, formatting and RTL preservation, repeat runs on an already
-redlined file, and a verifier that catches duplicate ids, edits outside tracked changes, a
-missing insertion, and a corrupt package.
+redlined file, a verifier that catches duplicate ids, edits outside tracked changes, a missing
+insertion and a corrupt package, and number reading in both languages (Arabic number words,
+duals, Arabic-Indic digits, digits that disagree with words).
 
 ## What this repository is, and isn't
 
@@ -132,8 +186,8 @@ contracts in Arabic and English, reviews them against the company's own playbook
 redline and a review memo, and routes them to a lawyer for approval.
 
 Not included here: the review playbook and prompts, the risk scoring, document intake and
-routing, the memo generation, and all real contracts. The sample contract and both companies
-in it are invented.
+routing, the memo generation, and all real contracts. The sample contracts and the companies
+in them are invented.
 
 ## Layout
 
@@ -146,7 +200,11 @@ redline/
   verify.py      checks on the output file itself
   finder.py      findings from JSON or from an OpenAI model
   cli.py         python -m redline ...
-examples/        fictional contract, model-style findings, redlined result
+  numbers.py     periods, percentages and amounts in English and Arabic, digits or words
+  bilingual.py   pair clauses, compare both versions, comment in Word
+  report_html.py side-by-side HTML report
+examples/        fictional contracts, model-style findings, generated outputs
+scripts/         regenerate the examples and screenshots (run by CI)
 tests/           pytest suite
 ```
 

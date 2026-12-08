@@ -1,6 +1,6 @@
 name: example files
 
-# Rebuilds examples/*.docx and docs/redline-example.png from the code and
+# Rebuilds the example contracts, reports and README screenshots from the code and
 # commits them, so the committed examples always match what the engine does.
 on:
   workflow_dispatch:
@@ -9,6 +9,7 @@ on:
     paths:
       - "redline/**"
       - "examples/make_sample_contract.py"
+      - "examples/make_bilingual_contract.py"
       - "examples/findings.json"
       - "scripts/render_example.py"
 
@@ -27,11 +28,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libreoffice-writer poppler-utils fonts-noto-core fonts-crosextra-carlito
+      # google-chrome is preinstalled on ubuntu-latest and renders the bilingual report
       - run: pip install -r requirements.txt pillow
       - run: python scripts/render_example.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add examples/sample_contract.docx examples/sample_contract_reviewed.docx docs/redline-example.png
+          git add examples/*.docx examples/bilingual_report.html docs/*.png
           git diff --cached --quiet || (git commit -m "Regenerate example files" && git push)
