@@ -26,3 +26,8 @@ jobs:
         run: |
           python examples/make_bilingual_contract.py /tmp/bilingual.docx
           python -m redline.bilingual /tmp/bilingual.docx -o /tmp/checked.docx --html /tmp/report.html || test $? -eq 3
+      - name: Learn a playbook from the archive and apply it
+        run: |
+          python examples/make_archive.py /tmp/archive
+          python -m redline.playbook learn /tmp/archive -o /tmp/playbook.json
+          python -m redline.playbook apply /tmp/playbook.json /tmp/contract.docx -o /tmp/playbook_reviewed.docx

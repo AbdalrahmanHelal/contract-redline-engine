@@ -153,6 +153,13 @@ def extract_english(text: str) -> list[Fact]:
             kind, unit, n = after
             end += n
             snippet_start = start
+            # "ten percent (10%)", "thirty days (30)": digits restating the words after the unit
+            m = re.match(r"\s*\((\d[\d,]*(?:\.\d+)?)\s*(%?)\)", low[end:])
+            if m and found[-1][1] == "words" and (m.group(2) == "%") == (unit == "%"):
+                found.append((_to_float(m.group(1)), "digits", end + m.start(1)))
+                end += m.end()
+                while j < len(toks) and toks[j][1] < end:
+                    j += 1
         for value, form, pos in found:
             facts.append(Fact(kind, value, unit, text[snippet_start:end].strip(), form, pos, (snippet_start, end)))
         i = j
@@ -287,7 +294,15 @@ def extract_arabic(text: str) -> list[Fact]:
         unit = _ar_unit_at(toks, j)
         if unit:
             kind, name, j = unit
+            # "مائة بالمائة (100%)": digits restating the words right after the unit
+            if found[-1][1] == "words" and j < len(toks) and _is_digits(toks[j][0]):
+                again = _ar_unit_at(toks, j + 1)
+                if again and again[:2] == (kind, name):
+                    found.append((_to_float(toks[j][0]), "digits", toks[j][1]))
+                    j = again[2]
             a, b = original(start, toks[j - 1][2])
+            if "(" in text[a:b] and text[b:b + 1] == ")":
+                b += 1                                       # keep the closing bracket of "(100%)"
             for value, form, pos in found:
                 facts.append(Fact(kind, value, name, text[a:b], form, idx[pos], (a, b)))
         i = max(j, i + 1)

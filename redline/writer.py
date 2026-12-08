@@ -147,12 +147,13 @@ def _apply_one(p: Paragraph, start: int, end: int, replacement: str,
     return None
 
 
-def apply_redlines(source: bytes, findings: list[Finding], author: str = "Contract Review Assistant"
-                   ) -> tuple[bytes, list[Result]]:
-    """Locate every finding, write the ones that are safe, return (docx bytes, per-finding results)."""
+def apply_redlines(source: bytes, findings: list[Finding], author: str = "Contract Review Assistant",
+                   date: str | None = None) -> tuple[bytes, list[Result]]:
+    """Locate every finding, write the ones that are safe, return (docx bytes, per-finding results).
+    `date` (ISO 8601) stamps the revisions; it defaults to now."""
     document = docx.Document(io.BytesIO(source))
     paragraphs = read_paragraphs(document)
-    stamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    stamp = date or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     ids = _Ids(document.element.body)
 
     results: dict[str, Result] = {}

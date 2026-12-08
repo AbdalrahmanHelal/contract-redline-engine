@@ -7,7 +7,7 @@ reproducing the contract word for word. It straightens quotes, merges spaces, dr
 diacritic, or quotes a sentence that isn't there at all. Pasting its suggestions into a Word
 document by "find and replace" puts edits in the wrong place, or silently drops them.
 
-This repository holds two pieces of my contract-review assistant, both built on that rule:
+This repository holds three pieces of my contract-review assistant, all built on that rule:
 
 1. **[Safe redlines](#1-safe-redlines).** Take a `.docx` and a list of proposed edits (from a
    model or a JSON file) and write them as native Word **tracked changes** that a lawyer can
@@ -16,6 +16,10 @@ This repository holds two pieces of my contract-review assistant, both built on 
 2. **[Arabic / English consistency check](#2-arabic--english-consistency-check).** In a
    bilingual contract, find every clause where the two versions disagree on a period, a
    percentage or an amount, including an amount whose digits and words disagree.
+3. **[A playbook learned from past contracts](#3-a-playbook-learned-from-past-contracts).**
+   Read the tracked changes in contracts the legal team already negotiated, keep the positions
+   it took every time, and redline a new contract from them, citing the past contracts behind
+   every edit.
 
 ## 1. Safe redlines
 
@@ -165,18 +169,76 @@ Exit code is 3 when problems are found, so it can gate a pipeline.
 
 Comparing numbers is done in plain code ([`numbers.py`](redline/numbers.py)), never by a model.
 
+## 3. A playbook learned from past contracts
+
+Review tools need a playbook: the company's position on each kind of clause. Writing one by
+hand takes weeks, yet it already exists in the archive, in the tracked changes of every
+contract the legal team has negotiated. This reads them and keeps only what the team did
+**consistently**:
+
+- **limits**: a period, percentage or amount always moved in the same direction to the same
+  value ("payment within 30 days at most", "liability cap of at least 100%")
+- **wording**: the same words always replaced the same way ("The Supplier may terminate" →
+  "Either party may terminate")
+
+A point the team argued both ways is reported and left out, rather than guessed.
+
+```bash
+python examples/make_archive.py                      # six fictional negotiated contracts
+python -m redline.playbook learn examples/archive -o playbook.json
+```
+
+```
+Read 26 tracked changes in 6 contracts.
+
+ ✔ R1  Liability cap: at least 100%                               5 contracts
+ ✔ R2  Payment period: at most 30 days                            5 contracts
+ ✔ R3  Governing law: write “laws of the Arab Republic of Egypt”  5 contracts
+ ✔ R4  Termination: write “Either party may terminate”            4 contracts
+ ✘ --  Notice period: not learned, the team moved it both ways (30→60, 60→30, 30→60)
+```
+
+Then a new contract is redlined from the playbook. Each edit goes through the same locate →
+write → verify engine as section 1, and gets a Word comment naming the rule and the past
+contracts where the same edit was made. The Arabic clause is fixed with the Arabic wording the
+team used before.
+
+```bash
+python -m redline.playbook apply playbook.json examples/sample_contract.docx -o reviewed.docx
+```
+
+```
+ ✔ clause 3 EN  R2  “ninety (90) days” → “thirty (30) days”   (5 precedents)
+ ✔ clause 4 EN  R1  “ten percent (10%)” → “one hundred percent (100%)”   (5 precedents)
+ ✔ clause 5 EN  R4  “The Supplier may terminate” → “Either party may terminate”   (4 precedents)
+ ✔ clause 6 EN  R3  “laws of England and Wales” → “laws of the Arab Republic of Egypt”   (5 precedents)
+ ✔ clause 7 AR  R2  “تسعين يومـاً” → “ثلاثين يوماً”   (5 precedents)
+
+5/5 edits written; verification passed
+```
+
+![A new contract redlined from the learned playbook, each edit citing its precedents](docs/playbook-example.png)
+
+Every rule keeps its precedents (contract, date, clause, the exact words before and after), so
+a lawyer is never asked to trust "the AI thinks so": the reason for each edit is a contract
+they signed off themselves. Nothing in a rule is generated; it is all read from tracked changes
+that exist in the archive, and a test checks exactly that. The learned
+[`playbook.json`](examples/playbook.json), the [archive](examples/archive) and the
+[redlined result](examples/playbook_reviewed.docx) are committed.
+
 ## Tests
 
 ```bash
 pip install -r requirements-dev.txt
-pytest -q        # 69 tests
+pytest -q        # 82 tests
 ```
 
 They cover multi-run matches, normalised and fuzzy matching, Arabic tanween at a match edge,
 clause scoping, overlap conflicts, formatting and RTL preservation, repeat runs on an already
 redlined file, a verifier that catches duplicate ids, edits outside tracked changes, a missing
-insertion and a corrupt package, and number reading in both languages (Arabic number words,
-duals, Arabic-Indic digits, digits that disagree with words).
+insertion and a corrupt package, number reading in both languages (Arabic number words,
+duals, Arabic-Indic digits, digits that disagree with words), and a playbook that learns only
+consistent positions, cites only changes that exist, and leaves compliant clauses alone.
 
 ## What this repository is, and isn't
 
@@ -185,7 +247,7 @@ I built for an in-house legal team. The full system reads incoming
 contracts in Arabic and English, reviews them against the company's own playbook, drafts the
 redline and a review memo, and routes them to a lawyer for approval.
 
-Not included here: the review playbook and prompts, the risk scoring, document intake and
+Not included here: the company's real playbook and prompts, the risk scoring, document intake and
 routing, the memo generation, and all real contracts. The sample contracts and the companies
 in them are invented.
 
@@ -203,7 +265,8 @@ redline/
   numbers.py     periods, percentages and amounts in English and Arabic, digits or words
   bilingual.py   pair clauses, compare both versions, comment in Word
   report_html.py side-by-side HTML report
-examples/        fictional contracts, model-style findings, generated outputs
+  playbook.py    learn positions from negotiated contracts, apply them with precedents
+examples/        fictional contracts and archive, model-style findings, generated outputs
 scripts/         regenerate the examples and screenshots (run by CI)
 tests/           pytest suite
 ```

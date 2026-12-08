@@ -10,6 +10,7 @@ on:
       - "redline/**"
       - "examples/make_sample_contract.py"
       - "examples/make_bilingual_contract.py"
+      - "examples/make_archive.py"
       - "examples/findings.json"
       - "scripts/render_example.py"
 
@@ -35,5 +36,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add examples/*.docx examples/bilingual_report.html docs/*.png
+          git add examples/*.docx examples/archive/*.docx examples/bilingual_report.html examples/playbook.json docs/*.png
           git diff --cached --quiet || (git commit -m "Regenerate example files" && git push)
